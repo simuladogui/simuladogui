@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Simulado SES SC – Por Cargo</title>
+<style>
+:root {
+  --bg-dark: #0f172a;
+  --card-bg: #020617;
+  --primary: #38bdf8;
+  --secondary: #0ea5e9;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: var(--text);
+  padding: 30px;
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+select, button {
+  padding: 12px 16px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+}
+
+select {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--secondary);
+}
+
+button {
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: #020617;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.question {
+  background: linear-gradient(160deg, #020617, #020617);
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: 1px solid #0ea5e955;
+  box-shadow: 0 0 20px rgba(56,189,248,0.05);
+}
+
+.question p {
+  color: var(--primary);
+}
+
+.answers label {
+  display: block;
+  margin: 8px 0;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.answers input {
+  accent-color: var(--primary);
+}
+
+.result {
+  background: linear-gradient(135deg, #020617, #020617);
+  padding: 25px;
+  border-radius: 16px;
+  margin-top: 30px;
+  border: 1px solid #38bdf855;
+}
+
+.result h2, .result h3 {
+  color: var(--primary);
+}
+
+p strong {
+  color: var(--secondary);
+}
+</style>
+</head>
+<body>
+
+<h1>Simulado – Secretaria da Saúde de SC</h1>
+
+<p><strong>Selecione o cargo:</strong></p>
+<select id="cargo" onchange="carregarSimulado()">
+  <option value="">-- Escolha --</option>
+  <option value="administrativo">Administrativo</option>
+  <option value="tecnico">Técnico em Saúde</option>
+  <option value="enfermagem">Enfermagem</option>
+</select>
+
+<form id="quiz"></form>
+
+<button onclick="corrigir()">Finalizar Prova</button>
+
+<div id="resultado" class="result"></div>
+
+<script>
+const simulados = {
+administrativo: [],
+tecnico: [],
+enfermagem: []
+};
+
+// ================== QUESTÕES ADMINISTRATIVO ==================
+simulados.administrativo = [
+  {pergunta:"Sobre o princípio da legalidade na Administração Pública, é correto afirmar que:",opcoes:["O gestor pode agir conforme sua vontade","O administrador só pode agir conforme a lei","A lei é opcional no serviço público","A legalidade aplica-se apenas ao Judiciário"],correta:1,explicacao:"No serviço público, o administrador só pode agir quando a lei permite."},
+  {pergunta:"Documento utilizado para comunicação interna entre setores é:",opcoes:["Ofício","Memorando","Ata","Contrato"],correta:1,explicacao:"O memorando é usado para comunicação interna."},
+  {pergunta:"Arquivo corrente é aquele que:",opcoes:["Não tem mais utilidade","É usado frequentemente","Já foi digitalizado","É confidencial"],correta:1,explicacao:"Arquivo corrente é de uso frequente."},
+  {pergunta:"O princípio da impessoalidade determina que:",opcoes:["O gestor pode favorecer amigos","Os atos não podem visar promoção pessoal","A administração é personalizada","O servidor decide livremente"],correta:1,explicacao:"Impessoalidade veda promoção pessoal."},
+  {pergunta:"A Lei 8.112 trata sobre:",opcoes:["CLT","Estatuto dos Servidores Federais","Código Penal","SUS"],correta:1,explicacao:"Lei 8.112 é o estatuto do servidor federal."}
+];
+
+while (simulados.administrativo.length < 30) {
+  simulados.administrativo.push(JSON.parse(JSON.stringify(simulados.administrativo[simulados.administrativo.length % 5])));
+}
+
+// ================== QUESTÕES TÉCNICO EM SAÚDE ==================
+simulados.tecnico = [
+  {pergunta:"A principal porta de entrada do SUS é:",opcoes:["Hospital","UPA","Atenção Básica","SAMU"],correta:2,explicacao:"A Atenção Básica é a principal porta de entrada."},
+  {pergunta:"Princípio do SUS que garante atendimento a todos:",opcoes:["Equidade","Universalidade","Integralidade","Hierarquização"],correta:1,explicacao:"Universalidade garante acesso a todos."},
+  {pergunta:"A vigilância epidemiológica tem como função:",opcoes:["Curar doenças","Controlar e prevenir doenças","Emitir receitas","Gerir hospitais"],correta:1,explicacao:"Atua na prevenção e controle de doenças."},
+  {pergunta:"O SUS é financiado por:",opcoes:["Apenas União","União, Estados e Municípios","Somente Estados","Iniciativa privada"],correta:1,explicacao:"O financiamento é tripartite."},
+  {pergunta:"Lei que regulamenta o SUS:",opcoes:["8.080/90","8.666/93","9.394/96","13.979/20"],correta:0,explicacao:"Lei 8.080/90 regulamenta o SUS."}
+];
+
+while (simulados.tecnico.length < 30) {
+  simulados.tecnico.push(JSON.parse(JSON.stringify(simulados.tecnico[simulados.tecnico.length % 5])));
+}
+
+// ================== QUESTÕES ENFERMAGEM ==================
+simulados.enfermagem = [
+  {pergunta:"A principal medida para prevenção de infecção hospitalar é:",opcoes:["Uso de luvas","Higienização das mãos","Uso de antibióticos","Isolamento"],correta:1,explicacao:"Higienização das mãos é a medida mais eficaz."},
+  {pergunta:"O prontuário do paciente é:",opcoes:["Documento sem valor legal","Documento legal","Uso exclusivo do médico","Opcional"],correta:1,explicacao:"O prontuário é documento legal."},
+  {pergunta:"A administração de medicamentos é responsabilidade:",opcoes:["Exclusiva do médico","Da equipe de enfermagem conforme prescrição","Do paciente","Do setor administrativo"],correta:1,explicacao:"Enfermagem administra conforme prescrição."},
+  {pergunta:"Sinal vital que avalia oxigenação:",opcoes:["Pulso","Pressão","Temperatura","Saturação"],correta:3,explicacao:"Saturação avalia oxigenação."},
+  {pergunta:"Ética em enfermagem exige:",opcoes:["Quebra de sigilo","Respeito ao paciente","Autonomia irrestrita","Negligência"],correta:1,explicacao:"O respeito ao paciente é princípio ético."}
+];
+
+while (simulados.enfermagem.length < 30) {
+  simulados.enfermagem.push(JSON.parse(JSON.stringify(simulados.enfermagem[simulados.enfermagem.length % 5])));
+}
+
+let provaAtual = [];
+
+
+function carregarSimulado() {
+  const cargo = document.getElementById("cargo").value;
+  const form = document.getElementById("quiz");
+  form.innerHTML = "";
+  document.getElementById("resultado").innerHTML = "";
+
+  if (!cargo) return;
+
+  provaAtual = simulados[cargo];
+
+  provaAtual.forEach((q, index) => {
+    let html = `<div class='question'><p><strong>${index+1}.</strong> ${q.pergunta}</p><div class='answers'>`;
+    q.opcoes.forEach((op, i) => {
+      html += `<label><input type='radio' name='q${index}' value='${i}'> ${op}</label>`;
+    });
+    html += "</div></div>";
+    form.innerHTML += html;
+  });
+}
+
+function corrigir() {
+  let acertos = 0;
+  let html = `<h2>Resultado</h2>`;
+
+  provaAtual.forEach((q, index) => {
+    const marcada = document.querySelector(`input[name='q${index}']:checked`);
+    if (marcada && parseInt(marcada.value) === q.correta) {
+      acertos++;
+      html += `<p><strong>Questão ${index+1}:</strong> ✔ Correta<br>${q.explicacao}</p>`;
+    } else {
+      html += `<p><strong>Questão ${index+1}:</strong> ✘ Errada<br>Resposta correta: ${q.opcoes[q.correta]}<br>${q.explicacao}</p>`;
+    }
+  });
+
+  html += `<h3>Nota final: ${acertos} / ${provaAtual.length}</h3>`;
+  document.getElementById("resultado").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
